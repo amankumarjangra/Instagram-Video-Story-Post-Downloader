@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Instagram Downloader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-6">
+        <h1 class="text-2xl font-bold mb-6 text-center">API Connectivity Test</h1>
+
+        <div class="space-y-4">
+            <!-- Health Check -->
+            <div class="border rounded p-4">
+                <h3 class="font-semibold mb-2">Health Check</h3>
+                <button onclick="testHealth()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                    Test Health Endpoint
+                </button>
+                <div id="health-result" class="mt-2 text-sm text-gray-600"></div>
+            </div>
+
+            <!-- API Base URL -->
+            <div class="border rounded p-4">
+                <h3 class="font-semibold mb-2">API Configuration</h3>
+                <div id="api-config" class="text-sm text-gray-600"></div>
+            </div>
+
+            <!-- Scrape Test -->
+            <div class="border rounded p-4">
+                <h3 class="font-semibold mb-2">Scrape Test</h3>
+                <input type="url" id="test-url" placeholder="https://www.instagram.com/p/..."
+                       class="w-full p-2 border rounded mb-2">
+                <button onclick="testScrape()" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+                    Test Scrape Endpoint
+                </button>
+                <div id="scrape-result" class="mt-2 text-sm text-gray-600"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        // Display API configuration
+        document.getElementById('api-config').innerHTML = `
+            <strong>API Base:</strong> ${CONFIG.API_BASE_URL || 'Relative URLs'}<br>
+            <strong>Environment:</strong> ${CONFIG.IS_PRODUCTION ? 'Production' : 'Development'}<br>
+            <strong>Hostname:</strong> ${window.location.hostname}
+        `;
+
+        async function testHealth() {
+            const resultDiv = document.getElementById('health-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                const url = CONFIG.API_BASE_URL ? `${CONFIG.API_BASE_URL}/api/health` : '/api/health';
+                const response = await fetch(url);
+                const data = await response.json();
+
+                resultDiv.innerHTML = `
+                    <span class="text-green-600">✅ Success</span><br>
+                    Status: ${response.status}<br>
+                    Response: ${JSON.stringify(data, null, 2)}
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="text-red-600">❌ Error</span><br>
+                    ${error.message}
+                `;
+            }
+        }
+
+        async function testScrape() {
+            const resultDiv = document.getElementById('scrape-result');
+            const url = document.getElementById('test-url').value.trim();
+
+            if (!url) {
+                resultDiv.innerHTML = '<span class="text-orange-600">⚠️ Please enter a URL</span>';
+                return;
+            }
+
+            resultDiv.innerHTML = 'Testing scrape...';
+
+            try {
+                const apiUrl = CONFIG.API_BASE_URL ? `${CONFIG.API_BASE_URL}/api/scrape` : '/api/scrape';
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <span class="text-green-600">✅ Success</span><br>
+                        Status: ${response.status}<br>
+                        Response: ${JSON.stringify(data, null, 2)}
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <span class="text-orange-600">⚠️ API Response</span><br>
+                        Status: ${response.status}<br>
+                        Error: ${data.detail || 'Unknown error'}
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="text-red-600">❌ Error</span><br>
+                    ${error.message}
+                `;
+            }
+        }
+
+        // Auto-test health on page load
+        window.addEventListener('load', () => {
+            setTimeout(testHealth, 1000);
+        });
+    </script>
+</body>
+</html>

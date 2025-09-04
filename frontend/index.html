@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Instagram Downloader</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                darkMode: 'class'
+            }
+        </script>
+    </head>
+
+    <body
+        class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 text-gray-900 dark:text-gray-100 min-h-screen">
+        <!-- Navigation -->
+        <nav class="bg-white dark:bg-gray-800 shadow-lg sticky top-0 z-40">
+            <div class="container mx-auto px-4 py-3 sm:py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-1.5 sm:p-2 rounded-lg">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.807 0 6.837 3.03 6.837 6.837 0 3.807-3.03 6.837-6.837 6.837S5.163 12.807 5.163 9c0-3.807 3.03-6.837 6.837-6.837zm0-2.163C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 18.462c-3.086 0-5.538-2.452-5.538-5.538 0-3.086 2.452-5.538 5.538-5.538s5.538 2.452 5.538 5.538c0 3.086-2.452 5.538-5.538 5.538z" />
+                            </svg>
+                        </div>
+                        <h1
+                            class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                            InstaGrab
+                        </h1>
+                    </div>
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <button id="theme-toggle"
+                            class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                                </path>
+                            </svg>
+                        </button>
+                        <a href="#features"
+                            class="hidden sm:block text-sm sm:text-base text-gray-600 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Features</a>
+                        <a href="#how-to-use"
+                            class="hidden sm:block text-sm sm:text-base text-gray-600 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">How
+                            to Use</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="py-12 sm:py-16 px-4">
+            <div class="container mx-auto max-w-4xl text-center">
+                <h2
+                    class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent leading-tight">
+                    Download !nst@gram<br class="sm:hidden"> Reels & Posts
+                </h2>
+                <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-6 sm:mb-8 max-w-2xl mx-auto px-2">
+                    Fast, secure, and easy-to-use Instagram media downloader. Get high-quality videos and images from
+                    Instagram Reels and Posts instantly.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 sm:mb-12 px-2">
+                    <div
+                        class="bg-white dark:bg-gray-800 p-3 sm:p-4 rounded-lg shadow-lg hover:shadow-xl transition-shadow flex-1 min-w-0 max-w-xs">
+                        <div class="text-xl sm:text-2xl font-bold text-purple-600 mb-1">⚡</div>
+                        <div class="text-xs sm:text-sm font-medium">Lightning Fast</div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-gray-800 p-3 sm:p-4 rounded-lg shadow-lg hover:shadow-xl transition-shadow flex-1 min-w-0 max-w-xs">
+                        <div class="text-xl sm:text-2xl font-bold text-pink-600 mb-1">🔒</div>
+                        <div class="text-xs sm:text-sm font-medium">Secure & Private</div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-gray-800 p-3 sm:p-4 rounded-lg shadow-lg hover:shadow-xl transition-shadow flex-1 min-w-0 max-w-xs">
+                        <div class="text-xl sm:text-2xl font-bold text-red-600 mb-1">📱</div>
+                        <div class="text-xs sm:text-sm font-medium">Mobile Friendly</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Downloader Section -->
+        <section class="py-6 sm:py-8 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <div
+                    class="bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 lg:p-8 mb-8 sm:mb-12">
+                    <div class="text-center mb-6 sm:mb-8">
+                        <h3 class="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Start Downloading</h3>
+                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 px-2">Paste your Instagram URL
+                            below and get instant access to high-quality media</p>
+                    </div>
+
+                    <div class="mb-4 sm:mb-6">
+                        <label for="url-input"
+                            class="block text-sm font-semibold mb-2 sm:mb-3 text-gray-700 dark:text-gray-300">Instagram
+                            URL</label>
+                        <div class="relative">
+                            <input type="url" id="url-input" placeholder="https://www.instagram.com/p/... or /reel/..."
+                                class="w-full px-3 sm:px-4 py-3 sm:py-4 pr-16 sm:pr-20 text-base sm:text-lg border-2 border-gray-200 dark:border-gray-600 rounded-lg sm:rounded-xl focus:outline-none focus:border-purple-500 dark:bg-gray-700 dark:text-white transition-colors">
+                            <div
+                                class="absolute right-1 sm:right-2 top-1/2 transform -translate-y-1/2 flex space-x-0.5 sm:space-x-1">
+                                <button id="paste-btn"
+                                    class="p-1.5 sm:p-2 text-gray-400 hover:text-purple-500 dark:hover:text-purple-400 transition-colors rounded-md sm:rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600"
+                                    title="Paste from clipboard">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                                        </path>
+                                    </svg>
+                                </button>
+                                <button id="clear-btn"
+                                    class="p-1.5 sm:p-2 text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors rounded-md sm:rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600"
+                                    title="Clear input">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="scrape-btn"
+                        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl font-bold text-base sm:text-lg transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                        <span class="flex items-center justify-center">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            Scrape & Download
+                        </span>
+                    </button>
+
+                    <div id="progress" class="mt-4 sm:mt-6 hidden">
+                        <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2 sm:h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-2 sm:h-3 rounded-full transition-all duration-500 ease-out"
+                                id="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p class="text-center text-xs sm:text-sm mt-2 sm:mt-3 text-gray-600 dark:text-gray-400"
+                            id="progress-text">Analyzing your Instagram URL...</p>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results" class="hidden">
+                    <div
+                        class="bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 lg:p-8 mb-6 sm:mb-8">
+                        <h3 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center">Your Content is Ready!</h3>
+                        <div id="post-info"
+                            class="mb-4 sm:mb-6 p-4 sm:p-6 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 rounded-lg sm:rounded-xl">
+                        </div>
+                        <div id="media-preview" class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Section -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 lg:p-8 w-full">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center">Download History</h3>
+                    <div id="history-list" class="space-y-3 sm:space-y-4 max-h-96 overflow-y-auto">
+                        <!-- History items will be populated here -->
+                        <div class="text-center text-gray-500 dark:text-gray-400 py-8 text-sm sm:text-base">
+                            <svg class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-gray-300 dark:text-gray-600"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <p>No downloads yet</p>
+                            <p class="text-xs sm:text-sm mt-1">Your download history will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-16 px-4 bg-white dark:bg-gray-800">
+            <div class="container mx-auto max-w-6xl">
+                <h3
+                    class="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    Key Features</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div
+                        class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900 dark:to-purple-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-4">🎥</div>
+                        <h4 class="text-xl font-bold mb-2">Video Preview</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Watch videos directly in the app before downloading
+                            with full controls</p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900 dark:to-pink-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h4 class="text-xl font-bold mb-2">Lightning Fast</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Stream downloads instantly without waiting for full
+                            file load</p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900 dark:to-blue-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-4">🔒</div>
+                        <h4 class="text-xl font-bold mb-2">Secure & Private</h4>
+                        <p class="text-gray-600 dark:text-gray-300">No data storage, direct downloads with rate limiting
+                        </p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900 dark:to-green-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-4">📱</div>
+                        <h4 class="text-xl font-bold mb-2">Mobile Friendly</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Responsive design works perfectly on all devices</p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900 dark:to-yellow-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-4">🌙</div>
+                        <h4 class="text-xl font-bold mb-2">Dark Mode</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Beautiful dark theme with automatic system detection
+                        </p>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900 dark:to-red-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="text-4xl mb-4">📋</div>
+                        <h4 class="text-xl font-bold mb-2">Copy Captions</h4>
+                        <p class="text-gray-600 dark:text-gray-300">Easily copy post captions and hashtags to clipboard
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Use Section -->
+        <section id="how-to-use" class="py-12 sm:py-16 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <h3
+                    class="text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-8 sm:mb-12 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    How to Use</h3>
+                <div class="space-y-6 sm:space-y-8">
+                    <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4 lg:space-x-6">
+                        <div
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-lg sm:text-xl flex-shrink-0 mx-auto sm:mx-0">
+                            1</div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <h4 class="text-lg sm:text-xl font-bold mb-2">Copy Instagram URL</h4>
+                            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300">Open Instagram and copy the
+                                URL of the Reel or Post you want to download</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4 lg:space-x-6">
+                        <div
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-lg sm:text-xl flex-shrink-0 mx-auto sm:mx-0">
+                            2</div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <h4 class="text-lg sm:text-xl font-bold mb-2">Paste URL</h4>
+                            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300">Paste the URL in the input
+                                field above and click "Scrape & Download"</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4 lg:space-x-6">
+                        <div
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 text-white w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold text-lg sm:text-xl flex-shrink-0 mx-auto sm:mx-0">
+                            3</div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <h4 class="text-lg sm:text-xl font-bold mb-2">Preview & Download</h4>
+                            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300">Preview your content and
+                                click download to save high-quality media to your device</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About InstaGrab Section -->
+        <section id="about"
+            class="py-16 sm:py-20 px-4 bg-gradient-to-br from-gray-50 to-purple-50 dark:from-gray-900 dark:to-purple-900/20">
+            <div class="container mx-auto max-w-6xl">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent">
+                        About InstaGrab
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+                    <!-- Content Side -->
+                    <div class="space-y-6 sm:space-y-8">
+                        <div
+                            class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 dark:border-gray-700">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-xl mr-4">
+                                    <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <h3
+                                    class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                                    The Digital Revolution
+                                </h3>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+                                In today's digital-first world, Instagram has become the heart of social media. From
+                                Instagram Reels to engaging photo posts, creators and users share millions of moments
+                                every day.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 dark:border-gray-700">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-gradient-to-r from-pink-500 to-red-500 p-3 rounded-xl mr-4">
+                                    <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <h3
+                                    class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-pink-600 to-red-600 bg-clip-text text-transparent">
+                                    The Challenge
+                                </h3>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+                                However, one challenge that users often face is the inability to save their favorite
+                                content directly to their devices. That's where InstaGrab, the ultimate Instagram
+                                downloader tool, steps in.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature Cards Side -->
+                    <div class="space-y-6 sm:space-y-8">
+                        <div
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl p-6 sm:p-8 text-white shadow-xl">
+                            <div class="flex items-center mb-4">
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 mr-4" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <h3 class="text-xl sm:text-2xl font-bold">Lightning Fast</h3>
+                            </div>
+                            <p class="text-purple-100 text-base sm:text-lg leading-relaxed">
+                                Download Instagram Reels, posts, photos, and videos in just a few clicks with our
+                                blazing-fast processing.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-gradient-to-r from-pink-500 to-red-500 rounded-2xl p-6 sm:p-8 text-white shadow-xl">
+                            <div class="flex items-center mb-4">
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 mr-4" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                                    </path>
+                                </svg>
+                                <h3 class="text-xl sm:text-2xl font-bold">Secure & Private</h3>
+                            </div>
+                            <p class="text-pink-100 text-base sm:text-lg leading-relaxed">
+                                Your downloads are completely private and secure. No data storage, just direct downloads
+                                to your device.
+                            </p>
+                        </div>
+
+                        <div
+                            class="bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl p-6 sm:p-8 text-white shadow-xl">
+                            <div class="flex items-center mb-4">
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 mr-4" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                                    </path>
+                                </svg>
+                                <h3 class="text-xl sm:text-2xl font-bold">For Everyone</h3>
+                            </div>
+                            <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
+                                Whether you're a content creator, marketer, or just someone who loves collecting
+                                memorable Instagram content.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Call-to-Action -->
+                <div class="mt-12 sm:mt-16 text-center">
+                    <div
+                        class="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 shadow-xl border border-gray-100 dark:border-gray-700 max-w-4xl mx-auto">
+                        <h3
+                            class="text-2xl sm:text-3xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                            Start Downloading Today
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg mb-6">
+                            InstaGrab provides a seamless way to download Instagram videos online and keep them safe for
+                            offline viewing.
+                        </p>
+                        <div
+                            class="flex flex-wrap justify-center gap-4 text-sm sm:text-base text-gray-500 dark:text-gray-400">
+                            <span class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                No Registration Required
+                            </span>
+                            <span class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                High-Quality Downloads
+                            </span>
+                            <span class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                Free to Use
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose InstaGrab Section -->
+        <section id="why-choose" class="py-16 sm:py-20 px-4 bg-white dark:bg-gray-900">
+            <div class="container mx-auto max-w-7xl">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent">
+                        Why Choose InstaGrab?
+                    </h2>
+                    <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Discover what makes InstaGrab the ultimate choice for Instagram downloads
+                    </p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Lightning Fast Performance -->
+                    <div
+                        class="bg-gradient-to-br from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-yellow-100 dark:border-yellow-800 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Lightning Fast
+                                Performance</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Time matters, and InstaGrab ensures super fast Instagram downloads without any delays.
+                            Whether it's a short Reel or a long video post, InstaGrab processes the link instantly and
+                            provides high quality media downloads in seconds.
+                        </p>
+                    </div>
+
+                    <!-- Secure & Private -->
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-green-100 dark:border-green-800 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-green-500 to-emerald-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Secure & Private</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            We value your privacy and security. InstaGrab doesn't ask for login credentials, nor does it
+                            store any data. Every download is direct and encrypted, ensuring safe Instagram downloads
+                            without risks.
+                        </p>
+                    </div>
+
+                    <!-- Mobile Friendly -->
+                    <div
+                        class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-blue-100 dark:border-blue-800 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-blue-500 to-indigo-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Mobile Friendly</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            InstaGrab is designed with responsive design technology, making it perfectly optimized for
+                            all devices—whether you're using a mobile phone, tablet, or desktop. Download Instagram
+                            videos online on the go, without compromising speed or quality.
+                        </p>
+                    </div>
+
+                    <!-- Video Preview -->
+                    <div
+                        class="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-purple-100 dark:border-purple-800 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Video Preview</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Before downloading, InstaGrab allows you to preview Instagram videos within the platform.
+                            This ensures that you download exactly what you want, with full playback controls.
+                        </p>
+                    </div>
+
+                    <!-- Dark Mode -->
+                    <div
+                        class="bg-gradient-to-br from-gray-50 to-slate-50 dark:from-gray-800 dark:to-slate-800 p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-gray-500 to-slate-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Dark Mode</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Enjoy a modern dark theme with automatic system detection, making InstaGrab visually
+                            appealing and comfortable for late night browsing.
+                        </p>
+                    </div>
+
+                    <!-- Copy Captions & Hashtags -->
+                    <div
+                        class="bg-gradient-to-br from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-teal-100 dark:border-teal-800 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-teal-500 to-cyan-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Copy Captions &
+                                Hashtags</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Apart from downloading Instagram Reels and videos, InstaGrab makes it easy to copy Instagram
+                            captions, descriptions, and hashtags instantly. This is particularly useful for creators who
+                            want to reuse or analyze trending captions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Use Section -->
+        <section id="how-to-use-detailed"
+            class="py-16 sm:py-20 px-4 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
+            <div class="container mx-auto max-w-6xl">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent">
+                        How to Use InstaGrab
+                    </h2>
+                    <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Using InstaGrab is as simple as 1-2-3
+                    </p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12">
+                    <!-- Step 1 -->
+                    <div
+                        class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 text-center hover:shadow-2xl transition-all duration-300">
+                        <div
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl sm:text-3xl font-bold text-white">1</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-800 dark:text-white">Copy the Instagram
+                            URL</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Go to Instagram and copy the link of the Reel, post, or video you want to download.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div
+                        class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 text-center hover:shadow-2xl transition-all duration-300">
+                        <div
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl sm:text-3xl font-bold text-white">2</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-800 dark:text-white">Paste the URL</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Paste the link into InstaGrab input field and click on the Scrape and Download button.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div
+                        class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 text-center hover:shadow-2xl transition-all duration-300">
+                        <div
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl sm:text-3xl font-bold text-white">3</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-800 dark:text-white">Preview and
+                            Download</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Preview the video or image, then download it instantly in high-quality format.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 text-center">
+                    <h3
+                        class="text-2xl sm:text-3xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                        That's it!
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg">
+                        Within seconds, your favorite Instagram media will be saved directly to your device.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who Can Use Section -->
+        <section id="who-can-use" class="py-16 sm:py-20 px-4 bg-white dark:bg-gray-900">
+            <div class="container mx-auto max-w-6xl">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent">
+                        Who Can Use InstaGrab?
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                    <!-- Content Creators -->
+                    <div
+                        class="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-purple-100 dark:border-purple-800 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Content Creators</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Save Instagram Reels and posts for inspiration or reposting.
+                        </p>
+                    </div>
+
+                    <!-- Marketers -->
+                    <div
+                        class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-blue-100 dark:border-blue-800 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-blue-500 to-indigo-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Marketers</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Download user-generated content and campaign assets to repurpose.
+                        </p>
+                    </div>
+
+                    <!-- Students & Researchers -->
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-green-100 dark:border-green-800 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-green-500 to-emerald-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Students &
+                                Researchers</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Collect Instagram visuals for projects, presentations, or analysis.
+                        </p>
+                    </div>
+
+                    <!-- Everyday Users -->
+                    <div
+                        class="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-orange-100 dark:border-orange-800 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-gradient-to-r from-orange-500 to-red-500 p-3 rounded-xl mr-4">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Everyday Users</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Save your favorite memes, travel videos, tutorials, or reels for offline viewing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEO Benefits Section -->
+        <section id="seo-benefits"
+            class="py-16 sm:py-20 px-4 bg-gradient-to-br from-gray-50 to-slate-50 dark:from-gray-800 dark:to-slate-800">
+            <div class="container mx-auto max-w-6xl">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent">
+                        SEO Benefits of InstaGrab
+                    </h2>
+                    <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        InstaGrab is optimized with powerful Instagram downloader keywords to ensure that users looking
+                        for a reliable tool can find us easily.
+                    </p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-6 text-center text-gray-800 dark:text-white">
+                        High-Ranking Keywords
+                    </h3>
+
+                    <!-- Primary Keywords -->
+                    <div class="mb-8">
+                        <h4 class="text-lg font-semibold mb-4 text-center text-purple-600 dark:text-purple-400">Primary
+                            Keywords</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div
+                                class="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-3 rounded-lg border border-purple-100 dark:border-purple-800 text-center">
+                                <span class="text-purple-700 dark:text-purple-300 font-semibold text-sm">Instagram Video
+                                    Downloader</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-3 rounded-lg border border-blue-100 dark:border-blue-800 text-center">
+                                <span class="text-blue-700 dark:text-blue-300 font-semibold text-sm">Instagram Reels
+                                    Downloader</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-3 rounded-lg border border-green-100 dark:border-green-800 text-center">
+                                <span class="text-green-700 dark:text-green-300 font-semibold text-sm">Free Instagram
+                                    Downloader</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 p-3 rounded-lg border border-yellow-100 dark:border-yellow-800 text-center">
+                                <span class="text-yellow-700 dark:text-yellow-300 font-semibold text-sm">Instagram Post
+                                    Downloader</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 p-3 rounded-lg border border-red-100 dark:border-red-800 text-center">
+                                <span class="text-red-700 dark:text-red-300 font-semibold text-sm">Download Instagram
+                                    Reels Online</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 p-3 rounded-lg border border-teal-100 dark:border-teal-800 text-center">
+                                <span class="text-teal-700 dark:text-teal-300 font-semibold text-sm">Save Instagram
+                                    Videos in HD</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 p-3 rounded-lg border border-indigo-100 dark:border-indigo-800 text-center">
+                                <span class="text-indigo-700 dark:text-indigo-300 font-semibold text-sm">Download
+                                    Instagram Photos Online</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-pink-50 to-rose-50 dark:from-pink-900/20 dark:to-rose-900/20 p-3 rounded-lg border border-pink-100 dark:border-pink-800 text-center">
+                                <span class="text-pink-700 dark:text-pink-300 font-semibold text-sm">Insta Video
+                                    Downloader Free</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Long-tail Keywords -->
+                    <div class="mb-8">
+                        <h4 class="text-lg font-semibold mb-4 text-center text-blue-600 dark:text-blue-400">Long-tail
+                            Keywords</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div
+                                class="bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 p-3 rounded-lg border border-orange-100 dark:border-orange-800 text-center">
+                                <span class="text-orange-700 dark:text-orange-300 font-medium text-sm">Best Instagram
+                                    Downloader 2025</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-cyan-50 to-blue-50 dark:from-cyan-900/20 dark:to-blue-900/20 p-3 rounded-lg border border-cyan-100 dark:border-cyan-800 text-center">
+                                <span class="text-cyan-700 dark:text-cyan-300 font-medium text-sm">Online Instagram
+                                    Reels & Posts Downloader</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-lime-50 to-green-50 dark:from-lime-900/20 dark:to-green-900/20 p-3 rounded-lg border border-lime-100 dark:border-lime-800 text-center">
+                                <span class="text-lime-700 dark:text-lime-300 font-medium text-sm">Instagram Story
+                                    Downloader</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20 p-3 rounded-lg border border-rose-100 dark:border-rose-800 text-center">
+                                <span class="text-rose-700 dark:text-rose-300 font-medium text-sm">Download Instagram
+                                    Highlights</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20 p-3 rounded-lg border border-violet-100 dark:border-violet-800 text-center">
+                                <span class="text-violet-700 dark:text-violet-300 font-medium text-sm">HD Instagram
+                                    Video Download</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-900/20 dark:to-yellow-900/20 p-3 rounded-lg border border-amber-100 dark:border-amber-800 text-center">
+                                <span class="text-amber-700 dark:text-amber-300 font-medium text-sm">Free Instagram
+                                    Reels Saver</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 p-3 rounded-lg border border-emerald-100 dark:border-emerald-800 text-center">
+                                <span class="text-emerald-700 dark:text-emerald-300 font-medium text-sm">Save Instagram
+                                    Post with Captions</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-slate-50 to-gray-50 dark:from-slate-800 dark:to-gray-800 p-3 rounded-lg border border-slate-200 dark:border-slate-600 text-center">
+                                <span class="text-slate-700 dark:text-slate-300 font-medium text-sm">Download Instagram
+                                    Content Without Login</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-fuchsia-50 to-pink-50 dark:from-fuchsia-900/20 dark:to-pink-900/20 p-3 rounded-lg border border-fuchsia-100 dark:border-fuchsia-800 text-center">
+                                <span class="text-fuchsia-700 dark:text-fuchsia-300 font-medium text-sm">Unlimited
+                                    Instagram Downloads Free</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question-based Keywords -->
+                    <div class="mb-8">
+                        <h4 class="text-lg font-semibold mb-4 text-center text-green-600 dark:text-green-400">
+                            Question-based Keywords</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div
+                                class="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-3 rounded-lg border border-green-100 dark:border-green-800 text-center">
+                                <span class="text-green-700 dark:text-green-300 font-medium text-sm">How to download
+                                    Instagram Reels</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 p-3 rounded-lg border border-blue-100 dark:border-blue-800 text-center">
+                                <span class="text-blue-700 dark:text-blue-300 font-medium text-sm">Save Instagram videos
+                                    on mobile</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-purple-50 to-violet-50 dark:from-purple-900/20 dark:to-violet-900/20 p-3 rounded-lg border border-purple-100 dark:border-purple-800 text-center">
+                                <span class="text-purple-700 dark:text-purple-300 font-medium text-sm">Best tool to
+                                    download Instagram Reels and posts</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-red-50 to-rose-50 dark:from-red-900/20 dark:to-rose-900/20 p-3 rounded-lg border border-red-100 dark:border-red-800 text-center">
+                                <span class="text-red-700 dark:text-red-300 font-medium text-sm">Download Instagram
+                                    captions and hashtags</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-yellow-900/20 dark:to-amber-900/20 p-3 rounded-lg border border-yellow-100 dark:border-yellow-800 text-center">
+                                <span class="text-yellow-700 dark:text-yellow-300 font-medium text-sm">Online Instagram
+                                    download tool without app</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 p-3 rounded-lg border border-teal-100 dark:border-teal-800 text-center">
+                                <span class="text-teal-700 dark:text-teal-300 font-medium text-sm">High quality
+                                    Instagram reel downloader free</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature-based Keywords -->
+                    <div class="mb-8">
+                        <h4 class="text-lg font-semibold mb-4 text-center text-orange-600 dark:text-orange-400">
+                            Feature-based Keywords</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div
+                                class="bg-gradient-to-r from-indigo-50 to-blue-50 dark:from-indigo-900/20 dark:to-blue-900/20 p-3 rounded-lg border border-indigo-100 dark:border-indigo-800 text-center">
+                                <span class="text-indigo-700 dark:text-indigo-300 font-medium text-sm">Copy captions
+                                    from Instagram posts</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-pink-50 to-rose-50 dark:from-pink-900/20 dark:to-rose-900/20 p-3 rounded-lg border border-pink-100 dark:border-pink-800 text-center">
+                                <span class="text-pink-700 dark:text-pink-300 font-medium text-sm">No sign-up Instagram
+                                    video downloader</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-cyan-50 to-teal-50 dark:from-cyan-900/20 dark:to-teal-900/20 p-3 rounded-lg border border-cyan-100 dark:border-cyan-800 text-center">
+                                <span class="text-cyan-700 dark:text-cyan-300 font-medium text-sm">Download Instagram
+                                    for offline viewing</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-violet-50 to-purple-50 dark:from-violet-900/20 dark:to-purple-900/20 p-3 rounded-lg border border-violet-100 dark:border-violet-800 text-center">
+                                <span class="text-violet-700 dark:text-violet-300 font-medium text-sm">Instagram
+                                    downloader with preview option</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20 p-3 rounded-lg border border-rose-100 dark:border-rose-800 text-center">
+                                <span class="text-rose-700 dark:text-rose-300 font-medium text-sm">Download Instagram
+                                    Reels without watermark</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 p-3 rounded-lg border border-amber-100 dark:border-amber-800 text-center">
+                                <span class="text-amber-700 dark:text-amber-300 font-medium text-sm">How to save
+                                    Instagram videos online free</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-emerald-50 to-green-50 dark:from-emerald-900/20 dark:to-green-900/20 p-3 rounded-lg border border-emerald-100 dark:border-emerald-800 text-center">
+                                <span class="text-emerald-700 dark:text-emerald-300 font-medium text-sm">Best Instagram
+                                    downloader for PC and Mobile</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-slate-50 to-gray-50 dark:from-slate-800 dark:to-gray-800 p-3 rounded-lg border border-slate-200 dark:border-slate-600 text-center">
+                                <span class="text-slate-700 dark:text-slate-300 font-medium text-sm">Free tool to
+                                    download Instagram Reels with captions</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-fuchsia-50 to-pink-50 dark:from-fuchsia-900/20 dark:to-pink-900/20 p-3 rounded-lg border border-fuchsia-100 dark:border-fuchsia-800 text-center">
+                                <span class="text-fuchsia-700 dark:text-fuchsia-300 font-medium text-sm">Secure
+                                    Instagram post downloader without login</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-lime-50 to-green-50 dark:from-lime-900/20 dark:to-green-900/20 p-3 rounded-lg border border-lime-100 dark:border-lime-800 text-center">
+                                <span class="text-lime-700 dark:text-lime-300 font-medium text-sm">Fastest Instagram
+                                    video download tool 2025</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 p-3 rounded-lg border border-orange-100 dark:border-orange-800 text-center">
+                                <span class="text-orange-700 dark:text-orange-300 font-medium text-sm">How to download
+                                    Instagram photos in HD</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-3 rounded-lg border border-blue-100 dark:border-blue-800 text-center">
+                                <span class="text-blue-700 dark:text-blue-300 font-medium text-sm">Instagram downloader
+                                    that works on mobile and desktop</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-3 rounded-lg border border-purple-100 dark:border-purple-800 text-center">
+                                <span class="text-purple-700 dark:text-purple-300 font-medium text-sm">Best online
+                                    Instagram downloader without software</span>
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 p-3 rounded-lg border border-red-100 dark:border-red-800 text-center">
+                                <span class="text-red-700 dark:text-red-300 font-medium text-sm">Save Instagram content
+                                    instantly free</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Better Section -->
+        <section id="why-better" class="py-16 sm:py-20 px-4 bg-white dark:bg-gray-900">
+            <div class="container mx-auto max-w-6xl">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent">
+                        Why InstaGrab is Better Than Others
+                    </h2>
+                    <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Unlike many other Instagram downloaders that bombard users with ads, require sign-ups, or
+                        compromise privacy, InstaGrab stands out because:
+                    </p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-6 rounded-2xl shadow-lg border border-green-100 dark:border-green-800">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-green-600 dark:text-green-400 mr-4" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">No Account Required
+                            </h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base">You don't need to log in to
+                            Instagram.</p>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-6 rounded-2xl shadow-lg border border-blue-100 dark:border-blue-800">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-blue-600 dark:text-blue-400 mr-4" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">No App Installation
+                            </h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base">InstaGrab works entirely online
+                            through your browser.</p>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-6 rounded-2xl shadow-lg border border-purple-100 dark:border-purple-800">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-purple-600 dark:text-purple-400 mr-4" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1">
+                                </path>
+                            </svg>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">Free & Unlimited
+                                Downloads</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base">Download as many Instagram
+                            Reels and posts as you want.</p>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-br from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 p-6 rounded-2xl shadow-lg border border-yellow-100 dark:border-yellow-800">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-yellow-600 dark:text-yellow-400 mr-4" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                                </path>
+                            </svg>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">HD Quality Downloads
+                            </h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base">Videos and images retain their
+                            original high-resolution quality.</p>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-br from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 p-6 rounded-2xl shadow-lg border border-red-100 dark:border-red-800">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-red-600 dark:text-red-400 mr-4" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                                </path>
+                            </svg>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-white">User-Friendly
+                                Interface</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base">Simple, minimal, and intuitive
+                            design for everyone.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disclaimer Section -->
+        <section id="disclaimer"
+            class="py-12 sm:py-16 px-4 bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20">
+            <div class="container mx-auto max-w-4xl">
+                <div
+                    class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-xl border border-yellow-200 dark:border-yellow-700">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-yellow-500 to-orange-500 p-3 rounded-xl mr-4">
+                            <svg class="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white">Educational Purpose
+                            Disclaimer</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+                        InstaGrab is strictly for educational and personal use. We encourage users to respect
+                        Instagram's terms of service and only download content they have rights to use. Whether it's for
+                        offline study, research, or fair use, InstaGrab ensures safe access to your favorite media.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-16 sm:py-20 px-4 bg-white dark:bg-gray-900">
+            <div class="container mx-auto max-w-4xl">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 bg-clip-text text-transparent">
+                        Frequently Asked Questions (FAQs)
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="space-y-6">
+                    <div
+                        class="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-purple-100 dark:border-purple-800">
+                        <h3 class="text-lg sm:text-xl font-bold mb-4 text-gray-800 dark:text-white flex items-center">
+                            <span
+                                class="bg-gradient-to-r from-purple-500 to-pink-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-4 text-sm font-bold">Q1</span>
+                            Is InstaGrab free to use?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg ml-12">
+                            <span class="font-semibold text-green-600 dark:text-green-400">Yes!</span> InstaGrab is
+                            completely free and allows unlimited downloads without hidden charges.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-blue-100 dark:border-blue-800">
+                        <h3 class="text-lg sm:text-xl font-bold mb-4 text-gray-800 dark:text-white flex items-center">
+                            <span
+                                class="bg-gradient-to-r from-blue-500 to-indigo-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-4 text-sm font-bold">Q2</span>
+                            Do I need to install an app?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg ml-12">
+                            <span class="font-semibold text-green-600 dark:text-green-400">No,</span> InstaGrab works
+                            online directly through your browser no app installation required.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-green-100 dark:border-green-800">
+                        <h3 class="text-lg sm:text-xl font-bold mb-4 text-gray-800 dark:text-white flex items-center">
+                            <span
+                                class="bg-gradient-to-r from-green-500 to-emerald-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-4 text-sm font-bold">Q3</span>
+                            Can I download Instagram Reels in HD?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg ml-12">
+                            <span class="font-semibold text-green-600 dark:text-green-400">Absolutely!</span> InstaGrab
+                            ensures high quality Instagram downloads without losing resolution.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-yellow-100 dark:border-yellow-800">
+                        <h3 class="text-lg sm:text-xl font-bold mb-4 text-gray-800 dark:text-white flex items-center">
+                            <span
+                                class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-4 text-sm font-bold">Q4</span>
+                            Is it safe to use InstaGrab?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg ml-12">
+                            <span class="font-semibold text-green-600 dark:text-green-400">Yes,</span> InstaGrab is
+                            secure, private, and does not store any personal data.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 p-6 sm:p-8 rounded-2xl shadow-lg border border-red-100 dark:border-red-800">
+                        <h3 class="text-lg sm:text-xl font-bold mb-4 text-gray-800 dark:text-white flex items-center">
+                            <span
+                                class="bg-gradient-to-r from-red-500 to-pink-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-4 text-sm font-bold">Q5</span>
+                            Can I copy captions from Instagram?
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-base sm:text-lg ml-12">
+                            <span class="font-semibold text-green-600 dark:text-green-400">Yes,</span> InstaGrab allows
+                            you to copy captions and hashtags along with your downloads.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-8 sm:py-12 px-4">
+            <div class="container mx-auto max-w-4xl text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-1.5 sm:p-2 rounded-lg">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.807 0 6.837 3.03 6.837 6.837 0 3.807-3.03 6.837-6.837 6.837S5.163 12.807 5.163 9c0-3.807 3.03-6.837 6.837-6.837zm0-2.163C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 18.462c-3.086 0-5.538-2.452-5.538-5.538 0-3.086 2.452-5.538 5.538-5.538s5.538 2.452 5.538 5.538c0 3.086-2.452 5.538-5.538 5.538z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl sm:text-2xl font-bold">InstaGrab</h4>
+                </div>
+                <p class="text-gray-400 mb-4 sm:mb-6 text-sm sm:text-base px-2">Fast, secure, and easy-to-use Instagram
+                    media downloader</p>
+                <div class="flex flex-wrap justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-gray-400 px-2">
+                    <span class="whitespace-nowrap">Lightning Fast Downloads</span>
+                    <span class="whitespace-nowrap">Secure & Private</span>
+                    <span class="whitespace-nowrap">Mobile Friendly</span>
+                </div>
+                <div class="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-gray-800 text-xs sm:text-sm text-gray-500 px-2">
+                    <p>© 2025 InstaGrab. For educational purposes only. Respect Instagram's terms of service.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="config.js"></script>
+        <script src="script.js"></script>
+    </body>
+
+</html>
