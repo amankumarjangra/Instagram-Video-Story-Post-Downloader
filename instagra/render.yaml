@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: instagram-downloader-api
+    runtime: docker
+    buildCommand: docker build -t instagram-downloader .
+    startCommand: docker run -p $PORT:8000 instagram-downloader
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: PYTHONPATH
+        value: /app:/app/backend
